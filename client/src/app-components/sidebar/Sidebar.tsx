@@ -21,6 +21,7 @@ const Sidebar = () => {
   const [editingWorkspaceId, setEditingWorkspaceId] = useState<string | null>(
     null,
   );
+
   const [editingName, setEditingName] = useState("");
 
   // Resize sidebar state
@@ -176,10 +177,13 @@ const Sidebar = () => {
       setWorkspaces(updatedWorkspaces);
 
       if (updatedWorkspaces.length > 0) {
-        const firstWorkspaceId = updatedWorkspaces[0].id;
-        setWorkspaceId(firstWorkspaceId);
+        const firstWorkspace = updatedWorkspaces[0];
+
+        setWorkspaceId(firstWorkspace.id);
+        setWorkspaceName(firstWorkspace.name);
       } else {
         setWorkspaceId(null);
+        setWorkspaceName("");
       }
     } catch (err) {
       console.error("Failed to delete workspace:", err);
