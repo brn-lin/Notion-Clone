@@ -38,11 +38,15 @@ const Sidebar = () => {
 
         setWorkspaces(res.data);
 
-        // Auto-select first workspace if none selected
-        if (res.data.length > 0 && !workspaceId) {
-          const first = res.data[0];
-          setWorkspaceId(first.id);
-          setWorkspaceName(first.name);
+        // Restore selected workspace or select the first available workspace
+        if (res.data.length > 0) {
+          const savedWorkspaceId = localStorage.getItem("workspaceId");
+
+          const selectedWorkspace =
+            res.data.find((ws) => ws.id === savedWorkspaceId) || res.data[0];
+
+          setWorkspaceId(selectedWorkspace.id);
+          setWorkspaceName(selectedWorkspace.name);
         }
       } catch (err) {
         console.error("Failed to fetch workspaces:", err);
