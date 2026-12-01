@@ -108,6 +108,7 @@ const getAllWorkspacesService = async (
     JOIN workspace_members wm
       ON w.id = wm.workspace_id
     WHERE wm.user_id = $1
+    ORDER BY w.created_at ASC, w.id ASC
     `,
     [userId],
   );
