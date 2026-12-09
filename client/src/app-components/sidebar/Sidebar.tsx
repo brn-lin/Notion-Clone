@@ -77,6 +77,7 @@ const Sidebar = () => {
     fetchWorkspaces();
   }, []);
 
+  // Handle sidebar resizing
   useEffect(() => {
     if (!isDragging || isWorkspaceMenuOpen) return;
 
@@ -99,6 +100,7 @@ const Sidebar = () => {
     };
   }, [isDragging, isWorkspaceMenuOpen]);
 
+  // Disable text selection while resizing sidebar
   useEffect(() => {
     document.body.style.userSelect = isDragging ? "none" : "";
 
