@@ -174,6 +174,7 @@ const Sidebar = () => {
     navigate("/");
   };
 
+  // Create workspace
   const handleCreateWorkspace = async () => {
     try {
       const workspaceRes = await api.post<Workspace>("/workspaces", {
@@ -201,6 +202,7 @@ const Sidebar = () => {
     }
   };
 
+  // Open workspace
   const openWorkspace = (id: string) => {
     const ws = workspaces.find((w) => w.id === id);
     setWorkspaceId(id);
