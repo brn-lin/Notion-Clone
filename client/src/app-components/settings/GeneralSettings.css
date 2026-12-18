@@ -1,0 +1,72 @@
+.settings-page__setting.workspace-name {
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+}
+
+.general-settings__workspace-name-input {
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+}
+
+.general-settings__workspace-name-input input {
+  width: 100%;
+  height: 34px;
+  font-family: inherit;
+  font-size: 15px;
+  color: rgb(44 44 43);
+  background-color: rgb(66 35 3 / 3.14%);
+  border: 1px solid rgb(220 220 220);
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 3%);
+  padding: 0 65px 0 10px;
+  box-sizing: border-box;
+}
+
+.general-settings__workspace-name-input input:focus {
+  border-color: rgb(10 142 230);
+  outline: 1px solid rgb(10 142 230);
+}
+
+.general-settings__workspace-name-save-button {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgb(39 131 222);
+  background-color: transparent;
+  border: none;
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+  cursor: pointer;
+  padding: 3px 8px;
+  transform: translateY(-50%);
+}
+
+.general-settings__workspace-name-save-button:hover {
+  background-color: rgb(211 228 241/ 50%);
+}
+
+.general-settings__delete-workspace-button {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgb(229 100 88);
+  background-color: rgb(223 22 0 / 9.4%);
+  border: none;
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+  cursor: pointer;
+  padding: 7px 14px;
+}
+
+.general-settings__delete-workspace-button:hover {
+  background-color: rgb(223 22 0 / 14.1%);
+}
+
+.general-settings__workspace-id-value {
+  font-size: 13px;
+  color: rgb(125 122 117);
+}

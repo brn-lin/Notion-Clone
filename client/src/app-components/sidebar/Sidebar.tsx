@@ -1,8 +1,9 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
+
 import { useWorkspace } from "../../context/WorkspaceContext";
 import api from "../../api/axios";
-import { MdOutlineDriveFileRenameOutline } from "react-icons/md";
+
 import { RiDeleteBinLine } from "react-icons/ri";
 import { PiUserCircle } from "react-icons/pi";
 import { IoIosArrowDown } from "react-icons/io";
@@ -11,6 +12,8 @@ import { VscArrowCircleUp } from "react-icons/vsc";
 import { GoGear } from "react-icons/go";
 import { MdMailOutline } from "react-icons/md";
 import { PiUserCirclePlus } from "react-icons/pi";
+
+import SettingsModal from "../settings/SettingsModal";
 
 import type { Workspace } from "../../types/workspace";
 import "./Sidebar.css";
@@ -23,13 +26,6 @@ const Sidebar = () => {
 
   const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
 
-  // Renaming workspace state
-  const [editingWorkspaceId, setEditingWorkspaceId] = useState<string | null>(
-    null,
-  );
-
-  const [editingName, setEditingName] = useState("");
-
   // Resize sidebar state
   const [sidebarWidth, setSidebarWidth] = useState(245);
   const [isDragging, setIsDragging] = useState(false);
@@ -40,6 +36,9 @@ const Sidebar = () => {
   // User account menu workspace section scroll gradient state
   const [showTopFade, setShowTopFade] = useState(false);
   const [showBottomFade, setShowBottomFade] = useState(false);
+
+  // Settings modal state
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
   // User account useRefs
   const accountMenuRef = useRef<HTMLDivElement>(null);
@@ -211,25 +210,25 @@ const Sidebar = () => {
   };
 
   // Rename workspace
-  const handleRenameWorkspace = async (id: string) => {
-    if (!editingName.trim()) return;
+  const handleRenameWorkspace = async (newName: string) => {
+    const trimmedName = newName.trim();
+
+    if (!workspaceId || !trimmedName) return;
 
     try {
-      await api.patch(`/workspaces/${id}`, { name: editingName });
+      await api.patch(`/workspaces/${workspaceId}`, { name: trimmedName });
 
       setWorkspaces((prev) =>
-        prev.map((ws) => (ws.id === id ? { ...ws, name: editingName } : ws)),
+        prev.map((ws) =>
+          ws.id === workspaceId ? { ...ws, name: trimmedName } : ws,
+        ),
       );
 
-      if (workspaceId === id) {
-        setWorkspaceName(editingName);
-      }
-
-      setEditingWorkspaceId(null);
-      setEditingName("");
+      setWorkspaceName(trimmedName);
     } catch (err) {
       console.error("Failed to rename workspace:", err);
       alert("Failed to rename workspace");
+      throw err;
     }
   };
 
@@ -271,78 +270,11 @@ const Sidebar = () => {
 
   return (
     <div className="sidebar" style={{ width: `${sidebarWidth}px` }}>
-      <div className="sidebar-header">
-        {workspaces.map((ws) => (
-          <div
-            key={ws.id}
-            className="sidebar-header__workspace-button"
-            onClick={() => openWorkspace(ws.id)}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") openWorkspace(ws.id);
-            }}
-          >
-            {editingWorkspaceId === ws.id ? (
-              <input
-                className="sidebar-header___workspace-input"
-                value={editingName}
-                autoFocus
-                onClick={(e) => e.stopPropagation()}
-                onChange={(e) => setEditingName(e.target.value)}
-                onBlur={() => {
-                  setEditingWorkspaceId(null);
-                  setEditingName("");
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") handleRenameWorkspace(ws.id);
-                }}
-              />
-            ) : (
-              <>
-                <div className="sidebar-header__workspace-left">
-                  {/* Rename button on left */}
-                  {workspaceId === ws.id && (
-                    <button
-                      className="sidebar-header__rename-workspace-button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setEditingWorkspaceId(ws.id);
-                        setEditingName(ws.name);
-                      }}
-                    >
-                      <MdOutlineDriveFileRenameOutline />
-                    </button>
-                  )}
-                  <span>{ws.name}</span>
-                </div>
+      <div className="sidebar-header"></div>
 
-                {/* Active checkmark */}
-                {workspaceId === ws.id && (
-                  <span className="sidebar-header__active-workspace">✓</span>
-                )}
-              </>
-            )}
-          </div>
-        ))}
-        <button
-          className="sidebar-header__create-new-workspace-button"
-          onClick={handleCreateWorkspace}
-        >
-          + New workspace
-        </button>
-      </div>
+      <div className="sidebar-middle"></div>
 
       <div className="sidebar-footer">
-        {workspaceId && (
-          <button
-            className="sidebar-footer__delete-workspace-button"
-            onClick={handleDeleteWorkspace}
-          >
-            Delete workspace
-          </button>
-        )}
-
         <button
           className="sidebar-footer__trash-button"
           onClick={() => navigate("/editor/trash")}
@@ -386,6 +318,10 @@ const Sidebar = () => {
                 <button
                   className="sidebar-footer__menu-item                              
                   sidebar-footer__account-actions-button"
+                  onClick={() => {
+                    setIsWorkspaceMenuOpen(false);
+                    setIsSettingsOpen(true);
+                  }}
                 >
                   <GoGear className="sidebar-footer__account-actions-icon" />
                   Settings
@@ -491,6 +427,14 @@ const Sidebar = () => {
         <div
           className="sidebar__resize-handle"
           onMouseDown={() => setIsDragging(true)}
+        />
+      )}
+
+      {isSettingsOpen && (
+        <SettingsModal
+          onClose={() => setIsSettingsOpen(false)}
+          onRenameWorkspace={handleRenameWorkspace}
+          onDeleteWorkspace={handleDeleteWorkspace}
         />
       )}
     </div>
