@@ -41,6 +41,8 @@ export default {
           "font-weight",
           "line-height",
           "text-align",
+          "white-space",
+          "text-overflow",
         ],
       },
 
