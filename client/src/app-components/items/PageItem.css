@@ -9,8 +9,8 @@
 .page__title {
   flex: 1;
   overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .page__delete-button {
