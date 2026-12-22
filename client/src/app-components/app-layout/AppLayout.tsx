@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Outlet } from "react-router-dom";
 import Sidebar from "../sidebar/Sidebar";
 import { useWorkspace } from "../../context/WorkspaceContext";
+import { EditorProvider } from "../../context/EditorContext";
 import Loading from "../../Loading";
 import "./AppLayout.css";
 
@@ -27,10 +28,12 @@ const AppLayout = () => {
   }
 
   return (
-    <div className="app-layout">
-      <Sidebar />
-      <Outlet />
-    </div>
+    <EditorProvider key={workspaceId}>
+      <div className="app-layout">
+        <Sidebar />
+        <Outlet />
+      </div>
+    </EditorProvider>
   );
 };
 

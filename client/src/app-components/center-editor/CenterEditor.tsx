@@ -1,5 +1,8 @@
 import { useState, useEffect, useRef } from "react";
+
 import { useWorkspace } from "../../context/WorkspaceContext";
+import { useEditor } from "../../context/EditorContext";
+
 import api from "../../api/axios";
 
 import {
@@ -12,6 +15,7 @@ import {
 import { arrayMove } from "@dnd-kit/sortable";
 
 import SortableItemList from "../items/SortableItemList";
+
 import type { DragEndEvent } from "@dnd-kit/core";
 import type { Item } from "../../types/item";
 import "./CenterEditor.css";
@@ -21,12 +25,15 @@ const CenterEditor = () => {
   const [childrenByParentId, setChildrenByParentId] = useState<
     Record<string, string[]>
   >({}); // Children ordered by parent
-  const [currentItemId, setCurrentItemId] = useState<string | null>(null);
+
   const [itemStack, setItemStack] = useState<string[]>([]); // Stack to track hierarchy
   const [focusId, setFocusId] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
 
   const { workspaceId, workspaceName } = useWorkspace();
+
+  const { selectedPageId, setSelectedPageId, currentItemId, setCurrentItemId } =
+    useEditor();
 
   const saveTimeouts = useRef<Record<string, ReturnType<typeof setTimeout>>>(
     {},
@@ -84,6 +91,71 @@ const CenterEditor = () => {
         }
       });
   }, [workspaceId]);
+
+  // Open a page selected from the Sidebar
+  useEffect(() => {
+    let cancelled = false;
+
+    const openSidebarPage = async () => {
+      if (!selectedPageId) return;
+
+      const item = itemsById[selectedPageId];
+
+      if (!item || item.type !== "page") return;
+
+      // Load the page's children if they haven't been loaded yet
+      if (!childrenByParentId[selectedPageId]) {
+        try {
+          const res = await api.get<Item[]>(
+            `/workspaces/${workspaceId}/items/${selectedPageId}/children`,
+          );
+
+          if (cancelled) return;
+
+          const childIds = res.data.map((child) => child.id);
+
+          setItemsById((prev) => {
+            const updated = { ...prev };
+
+            res.data.forEach((child) => {
+              updated[child.id] = child;
+            });
+
+            return updated;
+          });
+
+          setChildrenByParentId((prev) => ({
+            ...prev,
+            [selectedPageId]: childIds,
+          }));
+        } catch (err) {
+          console.error("Failed to load page's children:", err);
+          return;
+        }
+      }
+
+      if (cancelled) return;
+
+      // Reset nested navigation and open the selected page
+      setItemStack([]);
+      setCurrentItemId(selectedPageId);
+
+      // Clear the request
+      setSelectedPageId(null);
+    };
+
+    openSidebarPage();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    selectedPageId,
+    itemsById,
+    childrenByParentId,
+    workspaceId,
+    setSelectedPageId,
+  ]);
 
   // Create a page
   const handleCreatePage = async (parentId: string | null = null) => {

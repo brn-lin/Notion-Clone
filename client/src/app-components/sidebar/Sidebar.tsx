@@ -1,7 +1,9 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 import { useWorkspace } from "../../context/WorkspaceContext";
+import { useEditor } from "../../context/EditorContext";
+
 import api from "../../api/axios";
 
 import { RiDeleteBinLine } from "react-icons/ri";
@@ -16,15 +18,26 @@ import { PiUserCirclePlus } from "react-icons/pi";
 import SettingsModal from "../settings/SettingsModal";
 
 import type { Workspace } from "../../types/workspace";
+import type { Item } from "../../types/item";
 import "./Sidebar.css";
 
 const Sidebar = () => {
   const navigate = useNavigate();
 
+  const location = useLocation();
+
   const { workspaceId, setWorkspaceId, workspaceName, setWorkspaceName } =
     useWorkspace();
 
+  const { setSelectedPageId, currentItemId } = useEditor();
+
   const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
+
+  // State for root pages in the Private section
+  const [rootPages, setRootPages] = useState<Item[]>([]);
+
+  // Private section expanded/collapsed state
+  const [isPrivateOpen, setIsPrivateOpen] = useState(true);
 
   // Resize sidebar state
   const [sidebarWidth, setSidebarWidth] = useState(245);
@@ -75,6 +88,32 @@ const Sidebar = () => {
 
     fetchWorkspaces();
   }, []);
+
+  // Fetch root pages whenever the selected workspace changes
+  useEffect(() => {
+    if (!workspaceId) {
+      setRootPages([]);
+      return;
+    }
+
+    const fetchRootPages = async () => {
+      try {
+        const res = await api.get<Item[]>(`/workspaces/${workspaceId}/items`);
+
+        // Only display root-level pages
+        const pages = res.data.filter(
+          (item) => item.type === "page" && item.parent_id === null,
+        );
+
+        setRootPages(pages);
+      } catch (err) {
+        console.error("Failed to fetch root pages:", err);
+        setRootPages([]);
+      }
+    };
+
+    fetchRootPages();
+  }, [workspaceId]);
 
   // Handle sidebar resizing
   useEffect(() => {
@@ -274,7 +313,51 @@ const Sidebar = () => {
     <div className="sidebar" style={{ width: `${sidebarWidth}px` }}>
       <div className="sidebar-header"></div>
 
-      <div className="sidebar-middle"></div>
+      <div className="sidebar-middle">
+        <div className="sidebar-middle__private-section">
+          {/* Private section header */}
+          <button
+            type="button"
+            className="sidebar-middle__private-button"
+            onClick={() => setIsPrivateOpen((prev) => !prev)}
+            aria-expanded={isPrivateOpen}
+          >
+            <span>Private</span>
+
+            <IoIosArrowDown
+              className={`sidebar-middle__private-button-arrow ${
+                isPrivateOpen
+                  ? "sidebar-middle__private-button-arrow--open"
+                  : ""
+              }`}
+            />
+          </button>
+
+          {/* Root pages */}
+          {isPrivateOpen && (
+            <div className="sidebar-middle__private-pages">
+              {rootPages.map((page) => (
+                <div
+                  key={page.id}
+                  className={`sidebar-middle__page-item ${
+                    location.pathname === "/editor" && currentItemId === page.id
+                      ? "sidebar-middle__page-item--active"
+                      : ""
+                  }`}
+                  onClick={() => {
+                    setSelectedPageId(page.id);
+                    navigate("/editor");
+                  }}
+                >
+                  <span className="sidebar-middle__page-title">
+                    {page.title}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
 
       <div className="sidebar-footer">
         <button
