@@ -459,14 +459,16 @@ const Sidebar = () => {
               {/* Account actions section */}
               <div className="sidebar-footer__account-actions-section">
                 <button
-                  className="sidebar-footer__menu-item
+                  className="sidebar-footer__account-actions-item
                   sidebar-footer__upgrade-button"
                 >
                   <VscArrowCircleUp className="sidebar-footer__upgrade-icon" />
-                  Upgrade
+                  <span className="sidebar-footer__account-actions-text">
+                    Upgrade
+                  </span>
                 </button>
                 <button
-                  className="sidebar-footer__menu-item                              
+                  className="sidebar-footer__account-actions-item                             
                   sidebar-footer__account-actions-button"
                   onClick={() => {
                     setIsWorkspaceMenuOpen(false);
@@ -474,21 +476,27 @@ const Sidebar = () => {
                   }}
                 >
                   <GoGear className="sidebar-footer__account-actions-icon" />
-                  Settings
+                  <span className="sidebar-footer__account-actions-text">
+                    Settings
+                  </span>
                 </button>
                 <button
-                  className="sidebar-footer__menu-item                
+                  className="sidebar-footer__account-actions-item                
                   sidebar-footer__account-actions-button"
                 >
                   <MdMailOutline className="sidebar-footer__account-actions-icon" />
-                  Invite members
+                  <span className="sidebar-footer__account-actions-text">
+                    Invite members
+                  </span>
                 </button>
                 <button
-                  className="sidebar-footer__menu-item          
+                  className="sidebar-footer__account-actions-item          
                   sidebar-footer__account-actions-button"
                 >
                   <PiUserCirclePlus className="sidebar-footer__account-actions-icon" />
-                  Add account
+                  <span className="sidebar-footer__account-actions-text">
+                    Add account
+                  </span>
                 </button>
               </div>
 
@@ -510,7 +518,7 @@ const Sidebar = () => {
                     {workspaces.map((ws) => (
                       <button
                         key={ws.id}
-                        className="sidebar-footer__menu-item"
+                        className="sidebar-footer__workspace-menu-item"
                         onClick={() => {
                           openWorkspace(ws.id);
                           setIsWorkspaceMenuOpen(false);
@@ -525,7 +533,7 @@ const Sidebar = () => {
 
                   {/* Create workspace button */}
                   <button
-                    className="sidebar-footer__menu-item
+                    className="sidebar-footer__workspace-menu-item
                   sidebar-footer__create-new-workspace-button"
                     onClick={() => {
                       handleCreateWorkspace();
@@ -543,8 +551,7 @@ const Sidebar = () => {
               <div className="sidebar-footer__log-out-section">
                 {/* Log out button*/}
                 <button
-                  className="sidebar-footer__menu-item
-                  sidebar-footer__log-out-button"
+                  className="sidebar-footer__log-out-button"
                   onClick={handleLogout}
                 >
                   Log out

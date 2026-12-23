@@ -232,7 +232,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 25px;
+  gap: 20px;
   position: relative;
   margin-bottom: 15px;
   flex-shrink: 0;
@@ -330,25 +330,6 @@
   box-sizing: border-box;
 }
 
-.sidebar-footer__menu-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 13px;
-  text-align: left;
-  background-color: transparent;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  padding: 8px 10px;
-}
-
-.sidebar-footer__menu-item:hover {
-  background-color: rgb(240 240 240);
-}
-
 .sidebar-footer__menu-divider {
   height: 1px;
   flex-shrink: 0;
@@ -360,7 +341,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px;
+  padding: 8px 8px 4px;
 }
 
 .sidebar-footer__workspace-avatar {
@@ -373,8 +354,8 @@
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
-  gap: 5px;
-  font-family: Arial, Helvetica, sans-serif;
+  gap: 2px;
+  font-family: inherit;
 }
 
 .sidebar-footer__workspace-name {
@@ -386,7 +367,6 @@
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  gap: 5px;
   font-size: 12px;
   color: rgb(125 122 117);
 }
@@ -397,6 +377,26 @@
   gap: 2px;
 }
 
+.sidebar-footer__account-actions-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  background-color: transparent;
+  border: none;
+  border-radius: 5px;
+  transition: background-color 0.15s ease;
+  cursor: pointer;
+  padding: 6px 10px;
+}
+
+.sidebar-footer__account-actions-item:hover {
+  background-color: rgb(242 242 242);
+}
+
 .sidebar-footer__account-actions-button {
   justify-content: flex-start;
   gap: 8px;
@@ -404,6 +404,20 @@
 
 .sidebar-footer__account-actions-icon {
   font-size: 18px;
+}
+
+.sidebar-footer__account-actions-text {
+  transform: translateY(-1px);
+}
+
+.sidebar-footer__upgrade-button {
+  justify-content: flex-start;
+  gap: 6px;
+  color: rgb(20 130 204);
+}
+
+.sidebar-footer__upgrade-icon {
+  font-size: 20px;
 }
 
 .sidebar-footer__workspace-section-wrapper {
@@ -462,14 +476,24 @@
   gap: 2px;
 }
 
-.sidebar-footer__upgrade-button {
-  justify-content: flex-start;
-  gap: 6px;
-  color: rgb(20 130 204);
+.sidebar-footer__workspace-menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  background-color: transparent;
+  border: none;
+  border-radius: 5px;
+  transition: background-color 0.15s ease;
+  cursor: pointer;
+  padding: 7px 10px;
 }
 
-.sidebar-footer__upgrade-icon {
-  font-size: 20px;
+.sidebar-footer__workspace-menu-item:hover {
+  background-color: rgb(242 242 242);
 }
 
 .sidebar-footer__create-new-workspace-button {
@@ -477,8 +501,19 @@
 }
 
 .sidebar-footer__log-out-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-family: inherit;
   font-size: 12px;
+  text-align: left;
   color: rgb(125 122 117);
+  background-color: transparent;
+  border: none;
+  border-radius: 5px;
+  transition: background-color 0.15s ease;
+  cursor: pointer;
   margin-top: 2px;
   margin-bottom: 2px;
   padding: 7px 10px;
