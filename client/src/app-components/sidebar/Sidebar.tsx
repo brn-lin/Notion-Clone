@@ -6,6 +6,11 @@ import { useEditor } from "../../context/EditorContext";
 
 import api from "../../api/axios";
 
+import { PiSidebarSimple } from "react-icons/pi";
+import { GoInbox } from "react-icons/go";
+import { LiaEdit } from "react-icons/lia";
+import { LuMessageCirclePlus } from "react-icons/lu";
+import { RiBookShelfLine } from "react-icons/ri";
 import { RiDeleteBinLine } from "react-icons/ri";
 import { PiUserCircle } from "react-icons/pi";
 import { IoIosArrowDown } from "react-icons/io";
@@ -311,7 +316,67 @@ const Sidebar = () => {
 
   return (
     <div className="sidebar" style={{ width: `${sidebarWidth}px` }}>
-      <div className="sidebar-header"></div>
+      <div className="sidebar-header">
+        <div className="sidebar-header__top-row">
+          {/* Sidebar button on the left */}
+          <button
+            type="button"
+            className="sidebar-header__button"
+            aria-label="Close sidebar"
+            title="Close sidebar"
+          >
+            <PiSidebarSimple />
+          </button>
+
+          {/* Inbox and new button on the right */}
+          <div className="sidebar-header__right-buttons">
+            <button
+              type="button"
+              className="sidebar-header__button sidebar-header__inbox-button"
+              aria-label="Inbox"
+              title="Inbox"
+            >
+              <GoInbox />
+            </button>
+
+            <button
+              type="button"
+              className="sidebar-header__button sidebar-header__new-button"
+              aria-label="New"
+              title="New"
+            >
+              <LiaEdit />
+            </button>
+          </div>
+        </div>
+
+        {/* Search input */}
+        <div className="sidebar-header__search-wrapper">
+          <input
+            type="text"
+            className="sidebar-header__search-input"
+            placeholder="Search or ask"
+          />
+        </div>
+
+        {/* Sidebar shortcut buttons */}
+        <div className="sidebar-header__shortcut-button-container">
+          <button type="button" className="sidebar-header__shortcut-button">
+            <LiaEdit className="sidebar-header__shortcut-button-icon" />
+            New page
+          </button>
+
+          <button type="button" className="sidebar-header__shortcut-button">
+            <LuMessageCirclePlus className="sidebar-header__shortcut-button-icon" />
+            New chat
+          </button>
+
+          <button type="button" className="sidebar-header__shortcut-button">
+            <RiBookShelfLine className="sidebar-header__shortcut-button-icon" />
+            Library
+          </button>
+        </div>
+      </div>
 
       <div className="sidebar-middle">
         <div className="sidebar-middle__private-section">
