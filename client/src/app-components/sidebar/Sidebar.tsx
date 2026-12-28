@@ -34,7 +34,12 @@ const Sidebar = () => {
   const { workspaceId, setWorkspaceId, workspaceName, setWorkspaceName } =
     useWorkspace();
 
-  const { setSelectedPageId, currentItemId } = useEditor();
+  const {
+    setSelectedPageId,
+    currentItemId,
+    requestCreatePage,
+    rootPagesRefreshRequest,
+  } = useEditor();
 
   const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
 
@@ -118,7 +123,7 @@ const Sidebar = () => {
     };
 
     fetchRootPages();
-  }, [workspaceId]);
+  }, [workspaceId, rootPagesRefreshRequest]);
 
   // Handle sidebar resizing
   useEffect(() => {
@@ -361,7 +366,11 @@ const Sidebar = () => {
 
         {/* Sidebar shortcut buttons */}
         <div className="sidebar-header__shortcut-button-container">
-          <button type="button" className="sidebar-header__shortcut-button">
+          <button
+            type="button"
+            className="sidebar-header__shortcut-button"
+            onClick={requestCreatePage}
+          >
             <LiaEdit className="sidebar-header__shortcut-button-icon" />
             New page
           </button>

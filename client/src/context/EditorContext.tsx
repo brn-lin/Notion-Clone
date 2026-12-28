@@ -7,6 +7,14 @@ type EditorContextType = {
   setSelectedPageId: (pageId: string | null) => void;
   currentItemId: string | null;
   setCurrentItemId: (itemId: string | null) => void;
+
+  // Create new page request
+  createPageRequest: number;
+  requestCreatePage: () => void;
+
+  // Refresh root pages request
+  rootPagesRefreshRequest: number;
+  requestRootPagesRefresh: () => void;
 };
 
 type EditorProviderProps = {
@@ -20,6 +28,22 @@ export const EditorProvider = ({ children }: EditorProviderProps) => {
 
   const [currentItemId, setCurrentItemId] = useState<string | null>(null);
 
+  // Tracks requests to create a new page
+  const [createPageRequest, setCreatePageRequest] = useState(0);
+
+  // Tracks requests to refresh root pages
+  const [rootPagesRefreshRequest, setRootPagesRefreshRequest] = useState(0);
+
+  // Increments the page creation request counter to notify CenterEditor
+  const requestCreatePage = () => {
+    setCreatePageRequest((prev) => prev + 1);
+  };
+
+  // Increments the root pages refresh counter to notify Sidebar
+  const requestRootPagesRefresh = () => {
+    setRootPagesRefreshRequest((prev) => prev + 1);
+  };
+
   return (
     <EditorContext.Provider
       value={{
@@ -27,6 +51,10 @@ export const EditorProvider = ({ children }: EditorProviderProps) => {
         setSelectedPageId,
         currentItemId,
         setCurrentItemId,
+        createPageRequest,
+        requestCreatePage,
+        rootPagesRefreshRequest,
+        requestRootPagesRefresh,
       }}
     >
       {children}

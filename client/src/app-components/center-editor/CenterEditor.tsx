@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 
 import { useWorkspace } from "../../context/WorkspaceContext";
 import { useEditor } from "../../context/EditorContext";
@@ -32,12 +32,21 @@ const CenterEditor = () => {
 
   const { workspaceId, workspaceName } = useWorkspace();
 
-  const { selectedPageId, setSelectedPageId, currentItemId, setCurrentItemId } =
-    useEditor();
+  const {
+    selectedPageId,
+    setSelectedPageId,
+    currentItemId,
+    setCurrentItemId,
+    createPageRequest,
+    requestRootPagesRefresh,
+  } = useEditor();
 
   const saveTimeouts = useRef<Record<string, ReturnType<typeof setTimeout>>>(
     {},
   );
+
+  // Keeps track of the last handled createPageRequest
+  const lastHandledCreatePageRequest = useRef(0);
 
   // Root pages have parentId = null
   const ROOT = "null";
@@ -157,6 +166,20 @@ const CenterEditor = () => {
     setSelectedPageId,
   ]);
 
+  // Handle sidebar page creation requests
+  useEffect(() => {
+    if (
+      createPageRequest === 0 ||
+      createPageRequest === lastHandledCreatePageRequest.current
+    ) {
+      return;
+    }
+
+    lastHandledCreatePageRequest.current = createPageRequest;
+
+    handleCreatePage(currentItemId);
+  }, [createPageRequest, currentItemId]);
+
   // Create a page
   const handleCreatePage = async (parentId: string | null = null) => {
     try {
@@ -166,6 +189,11 @@ const CenterEditor = () => {
       });
 
       const newPage = res.data;
+
+      // Refresh the Sidebar's root pages after creating a root-level page
+      if (parentId === null) {
+        requestRootPagesRefresh();
+      }
 
       // Fetch auto-created blank block inside the new page
       const childrenRes = await api.get<Item[]>(
@@ -495,16 +523,7 @@ const CenterEditor = () => {
 
   return (
     <div className="center-editor">
-      {!currentItemId && (
-        <div className="root__header">
-          <button
-            className="page__create-page-button"
-            onClick={() => handleCreatePage(null)}
-          >
-            + New Page
-          </button>
-        </div>
-      )}
+      {!currentItemId && <div className="root__header"></div>}
 
       {currentItemId && (
         <div className="page__header">
@@ -513,13 +532,6 @@ const CenterEditor = () => {
               {itemStack.length > 0
                 ? itemsById[itemStack[itemStack.length - 1]]?.title
                 : workspaceName || "Workspace"}
-            </button>
-
-            <button
-              className="page__create-page-button"
-              onClick={() => handleCreatePage(currentItemId)}
-            >
-              + New Page
             </button>
           </div>
 
