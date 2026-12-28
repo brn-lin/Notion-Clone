@@ -1,7 +1,7 @@
 .sidebar {
   display: flex;
   flex-direction: column;
-  min-width: 245px;
+  min-width: 260px;
   max-width: 480px;
   height: 100vh;
   position: relative;
