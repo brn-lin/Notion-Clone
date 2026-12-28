@@ -242,6 +242,8 @@ const CenterEditor = () => {
     try {
       await api.delete(`/workspaces/${workspaceId}/items/${itemId}`);
 
+      requestRootPagesRefresh();
+
       // Remove deleted page from item map
       setItemsById((prev) => {
         const copy = { ...prev };
