@@ -21,13 +21,21 @@ import type { Item } from "../../types/item";
 import "./CenterEditor.css";
 
 const CenterEditor = () => {
-  const [itemsById, setItemsById] = useState<Record<string, Item>>({}); // Fast lookup by ID
+  // Fast lookup by ID
+  const [itemsById, setItemsById] = useState<Record<string, Item>>({});
+
+  // Children ordered by parent
   const [childrenByParentId, setChildrenByParentId] = useState<
     Record<string, string[]>
-  >({}); // Children ordered by parent
+  >({});
 
-  const [itemStack, setItemStack] = useState<string[]>([]); // Stack to track hierarchy
+  // Stack to track hierarchy
+  const [itemStack, setItemStack] = useState<string[]>([]);
+
+  // Tracks the ID of the item currently in focus
   const [focusId, setFocusId] = useState<string | null>(null);
+
+  // Tracks whether an item is currently being dragged
   const [isDragging, setIsDragging] = useState(false);
 
   const { workspaceId, workspaceName } = useWorkspace();
